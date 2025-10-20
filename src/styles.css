@@ -1,0 +1,186 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #327780;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 20px;
+}
+
+.board {
+  display: grid;
+  grid-template-rows: repeat(6, 60px);
+  grid-template-columns: repeat(7, 60px);
+  gap: 5px;
+  margin: 20px auto;
+}
+
+.row {
+  display: contents;
+}
+
+.cell {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: white;
+  border: 2px solid #17d102;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.cell:hover {
+  opacity: 0.8;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 18px;
+  background: #0288d1;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0277bd;
+}
+
+.message {
+  font-size: 24px;
+  color: #d32f2f;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+@media (max-width: 600px) {
+  .board {
+    grid-template-rows: repeat(6, 40px);
+    grid-template-columns: repeat(7, 40px);
+    gap: 3px;
+  }
+
+  .cell {
+    width: 40px;
+    height: 40px;
+  }
+
+  button {
+    padding: 8px 16px;
+    font-size: 16px;
+  }
+
+  .message {
+    font-size: 20px;
+  }
+}
+
+.App {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(to right, #74ebd5, #acb6e5);
+  min-height: 100vh;
+}
+
+h1 {
+  font-size: 36px;
+  color: #2f3542;
+  margin-bottom: 20px;
+}
+
+.winner-screen {
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 30px;
+  margin: 20px auto;
+  border: 3px solid #ff6b81;
+  border-radius: 15px;
+  width: 300px;
+  animation: popIn 0.5s ease-out;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+.winner-screen h2 {
+  margin: 0;
+  font-size: 28px;
+  animation: colorPulse 2s infinite;
+}
+
+.player-wins {
+  color: #2ed573;
+}
+
+.ai-wins {
+  color: #ff4757;
+}
+
+.reset-button {
+  background-color: #1e90ff;
+  color: white;
+  padding: 12px 24px;
+  font-size: 18px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.reset-button:hover {
+  background-color: #3742fa;
+}
+
+.thinking {
+  font-size: 22px;
+  color: #ffe600;
+  margin-bottom: 10px;
+  animation: blink 1s infinite;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes colorPulse {
+  0% {
+    color: #ff4757;
+  }
+  50% {
+    color: #ffa502;
+  }
+  100% {
+    color: #ff4757;
+  }
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.reset-button {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  background-color: #4823c3;
+  color: white;
+  border: black 3px solid;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.reset-button:hover {
+  background-color: #4546a0;
+}
